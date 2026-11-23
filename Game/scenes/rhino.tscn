@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b8kcr2x1pbfjk"]
+
+[ext_resource type="SpriteFrames" uid="uid://23utm4ds0vb2" path="res://assets/Rhinos/basic.tres" id="1_lg7f1"]
+[ext_resource type="Script" uid="uid://dnxhjlt0jtkx6" path="res://scripts/rhino.gd" id="1_n4456"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wtkw1"]
+size = Vector2(32, 26)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=436901172 groups=["rhinos"]]
+scale = Vector2(30, 30)
+script = ExtResource("1_n4456")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2030036399]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_wtkw1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=332749715]
+sprite_frames = ExtResource("1_lg7f1")

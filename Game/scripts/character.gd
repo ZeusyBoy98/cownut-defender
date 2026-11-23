@@ -2,12 +2,15 @@ extends CharacterBody2D
 
 @onready var sprite = $AnimatedSprite2D
 @onready var shape = $CollisionShape2D
-@onready var fuelGauge = $"/root/Root/CanvasLayer/MarginContainer/Fuel"
+@onready var fuelGauge = $"/root/Root/CanvasLayer/HUD/Fuel"
+@onready var speedo = $"/root/Root/CanvasLayer/HUD/Speed"
+@onready var altimetre = $"/root/Root/CanvasLayer/HUD/Altitude"
 
 @export var flySpeed = 2000
 @export var pitchSpeed = 2
 @export var acceleration = 1000
 @export var brake = 2000
+@export var friction = 750
 
 var lastFacing = 1
 var facing = 1
@@ -58,6 +61,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity += get_gravity() * delta
 		velocity.y = minf(velocity.y, 400)
+		if is_on_floor():
+			velocity.x = move_toward(velocity.x, 0.0, friction * delta)
 	
 	# Boost code INOP
 	#if facing != lastFacing:
@@ -73,5 +78,8 @@ func _physics_process(delta: float) -> void:
 		global_position.x += worldWidth
 	elif global_position.x > worldWidth:
 		global_position.x -= worldWidth
-	
+
 	move_and_slide()
+	
+	altimetre.text = "Altitude: %.2f" % max(0.0, -global_position.y + 8.18)
+	speedo.text = "Speed: %.2f" % get_real_velocity().length()
