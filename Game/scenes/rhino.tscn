@@ -8,6 +8,9 @@ size = Vector2(32, 26)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=436901172 groups=["rhinos"]]
 scale = Vector2(30, 30)
+collision_layer = 8
+collision_mask = 9
+motion_mode = 1
 script = ExtResource("1_n4456")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2030036399]
@@ -16,3 +19,13 @@ shape = SubResource("RectangleShape2D_wtkw1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=332749715]
 sprite_frames = ExtResource("1_lg7f1")
+
+[node name="Hurt" type="Area2D" parent="." unique_id=926981026]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurt" unique_id=1949789347]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_wtkw1")
+
+[connection signal="area_entered" from="Hurt" to="." method="_on_hurt"]

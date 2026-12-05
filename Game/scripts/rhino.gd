@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @onready var sprite = $AnimatedSprite2D
+@onready var spawner = get_node("/root/Root/RhinoSpawner")
 @onready var nut = $"../../Nut"
 
 @export var flySpeed = 250
@@ -35,3 +36,9 @@ func _physics_process(delta: float) -> void:
 		global_position.x -= worldWidth
 	
 	move_and_slide()
+
+
+func _on_hurt(area: Area2D) -> void:
+	if area.is_in_group("bullet"):
+		spawner.total -= 1
+		queue_free()

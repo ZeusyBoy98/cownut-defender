@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://drfa65tpjgwwh"]
 
 [ext_resource type="Texture2D" uid="uid://eud1u4vsgy3i" path="res://assets/Aircraft/Starter/gear-down.png" id="1_agfs1"]
+[ext_resource type="Script" uid="uid://b0kjlm8ncetob" path="res://scripts/character.gd" id="1_lrhn5"]
+[ext_resource type="PackedScene" uid="uid://bnpsf8ix73np" path="res://scenes/bullet.tscn" id="2_my7n2"]
 [ext_resource type="Texture2D" uid="uid://2mgwf17ecfwr" path="res://assets/Aircraft/Starter/gear-up.png" id="2_rkhd4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wtkw1"]
@@ -75,9 +77,15 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_my7n2"]
+size = Vector2(51, 17)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1046354352]
 scale = Vector2(0.5, 0.5)
+collision_layer = 2
 motion_mode = 1
+script = ExtResource("1_lrhn5")
+bullet = ExtResource("2_my7n2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2026768837]
 position = Vector2(6.0000005, 8)
@@ -88,3 +96,18 @@ shape = SubResource("RectangleShape2D_wtkw1")
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_wtkw1")
 animation = &"gear_down"
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1513440874]
+position = Vector2(84, 18)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=678572895]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=224198454]
+position = Vector2(6, 8)
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_my7n2")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_hurt"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_exit"]
