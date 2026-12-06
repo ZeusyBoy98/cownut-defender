@@ -9,13 +9,18 @@
 [ext_resource type="Texture2D" uid="uid://sklds6nkwai7" path="res://assets/UI/locator.png" id="7_7r4gi"]
 [ext_resource type="Texture2D" uid="uid://5oy0ac07vdaa" path="res://assets/Tiles/shop.png" id="7_e3hyu"]
 [ext_resource type="PackedScene" uid="uid://qxeccfbmtx56" path="res://scenes/cloud.tscn" id="7_i7141"]
-[ext_resource type="Texture2D" uid="uid://d1634jnd11y8a" path="res://icon.svg" id="8_q5onr"]
+[ext_resource type="Script" uid="uid://q1r85lfvwi14" path="res://scripts/shop.gd" id="8_7t5mc"]
 [ext_resource type="Script" uid="uid://bwmegrkqkvmqe" path="res://scripts/locator.gd" id="8_w7kh3"]
 [ext_resource type="Texture2D" uid="uid://bcjecpunf7xdj" path="res://assets/Icons/fuel1.png" id="8_xo05s"]
 [ext_resource type="Texture2D" uid="uid://b86b72tr5hht4" path="res://assets/Icons/fuel2.png" id="9_dss4m"]
 [ext_resource type="Texture2D" uid="uid://b2d4n34mx2lkd" path="res://assets/Icons/rocket.png" id="9_jhx03"]
 [ext_resource type="Texture2D" uid="uid://bo7l6oc4vk6nq" path="res://assets/Icons/fuel3.png" id="10_dss4m"]
 [ext_resource type="Script" uid="uid://ddnleakjgdylj" path="res://scripts/rhino_spawner.gd" id="11_e3hyu"]
+[ext_resource type="Texture2D" uid="uid://7j37xnntf5lb" path="res://assets/Icons/bullet.png" id="12_lakw3"]
+[ext_resource type="Texture2D" uid="uid://bia1hvfvhw00u" path="res://assets/Icons/bullet2.png" id="13_pm21f"]
+[ext_resource type="Texture2D" uid="uid://0koc3t3lnfud" path="res://assets/Icons/bullet3.png" id="14_2lf6f"]
+[ext_resource type="Texture2D" uid="uid://bce2k7kikd0jp" path="res://assets/Icons/airliner.png" id="15_7iits"]
+[ext_resource type="Texture2D" uid="uid://far3c375yxi7" path="res://assets/Icons/fighter.png" id="16_7iits"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i7141"]
 texture = ExtResource("4_71j4m")
@@ -44,8 +49,6 @@ physics_layer_1/collision_mask = 0
 sources/1 = SubResource("TileSetAtlasSource_i7141")
 sources/2 = SubResource("TileSetAtlasSource_4mrxx")
 sources/3 = SubResource("TileSetAtlasSource_q5onr")
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wtkw1"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_o8fc1"]
 font_size = 32
@@ -102,6 +105,28 @@ expand_margin_top = 4.0
 expand_margin_right = 4.0
 expand_margin_bottom = 4.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7t5mc"]
+bg_color = Color(0, 0, 0, 0.14509805)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+expand_margin_left = 8.0
+expand_margin_top = 8.0
+expand_margin_right = 8.0
+expand_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lakw3"]
+bg_color = Color(0, 0, 0, 0.14509805)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+expand_margin_left = 8.0
+expand_margin_top = 8.0
+expand_margin_right = 8.0
+expand_margin_bottom = 8.0
+
 [node name="Root" type="Node2D" unique_id=1662442376]
 metadata/_edit_horizontal_guides_ = [-1030.0]
 
@@ -148,29 +173,40 @@ text = "Press \"E\" to open shop"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HUD" type="PanelContainer" parent="CanvasLayer" unique_id=2112738125]
+[node name="HUD" type="HBoxContainer" parent="CanvasLayer" unique_id=1306227041]
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 23.0
+offset_bottom = 45.0
 grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_wtkw1")
+alignment = 1
 
 [node name="Fuel" type="Label" parent="CanvasLayer/HUD" unique_id=1721218503]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Fuel:"
 label_settings = SubResource("LabelSettings_o8fc1")
+horizontal_alignment = 1
+
+[node name="Ammo" type="Label" parent="CanvasLayer/HUD" unique_id=1150146439]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ammo:"
+label_settings = SubResource("LabelSettings_o8fc1")
+horizontal_alignment = 1
 
 [node name="Speed" type="Label" parent="CanvasLayer/HUD" unique_id=947819219]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Speed: "
 label_settings = SubResource("LabelSettings_o8fc1")
 horizontal_alignment = 1
 
 [node name="Altitude" type="Label" parent="CanvasLayer/HUD" unique_id=1971917974]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Altitude: "
 label_settings = SubResource("LabelSettings_o8fc1")
-horizontal_alignment = 2
+horizontal_alignment = 1
 
 [node name="Shop" type="Panel" parent="CanvasLayer" unique_id=992631273]
 anchors_preset = 8
@@ -182,6 +218,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+script = ExtResource("8_7t5mc")
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Shop" unique_id=1702828403]
 layout_mode = 1
@@ -228,6 +265,7 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_q5onr")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jhx03")
 theme_override_styles/hover = SubResource("StyleBoxFlat_o8fc1")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_7t5mc")
 text = "Collection
 Efficiency #1
 F500"
@@ -240,6 +278,7 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_q5onr")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jhx03")
 theme_override_styles/hover = SubResource("StyleBoxFlat_o8fc1")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_lakw3")
 text = "Collection
 Efficiency #2
 F2000"
@@ -252,11 +291,11 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_q5onr")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jhx03")
 theme_override_styles/hover = SubResource("StyleBoxFlat_o8fc1")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_lakw3")
 text = "Collection
 Efficiency #3
 F5000"
 icon = ExtResource("10_dss4m")
-clip_text = true
 expand_icon = true
 
 [node name="Bullet1" type="Button" parent="CanvasLayer/Shop/PanelContainer/VBoxContainer/GridContainer" unique_id=760840093]
@@ -265,10 +304,11 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_q5onr")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jhx03")
 theme_override_styles/hover = SubResource("StyleBoxFlat_o8fc1")
-text = "Piercing
-Bullets
-F1000"
-icon = ExtResource("8_q5onr")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_lakw3")
+text = "10 Bullets
+F100"
+icon = ExtResource("12_lakw3")
+expand_icon = true
 
 [node name="Bullet2" type="Button" parent="CanvasLayer/Shop/PanelContainer/VBoxContainer/GridContainer" unique_id=909483833]
 custom_minimum_size = Vector2(230, 120)
@@ -276,10 +316,12 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_q5onr")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jhx03")
 theme_override_styles/hover = SubResource("StyleBoxFlat_o8fc1")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_lakw3")
 text = "Piercing
 Bullets
 F1000"
-icon = ExtResource("8_q5onr")
+icon = ExtResource("13_pm21f")
+expand_icon = true
 
 [node name="Bullet3" type="Button" parent="CanvasLayer/Shop/PanelContainer/VBoxContainer/GridContainer" unique_id=1384469116]
 custom_minimum_size = Vector2(230, 120)
@@ -287,10 +329,12 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_q5onr")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jhx03")
 theme_override_styles/hover = SubResource("StyleBoxFlat_o8fc1")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_lakw3")
 text = "Multishot
 Bullets
 F5000"
-icon = ExtResource("8_q5onr")
+icon = ExtResource("14_2lf6f")
+expand_icon = true
 
 [node name="Vehicle1" type="Button" parent="CanvasLayer/Shop/PanelContainer/VBoxContainer/GridContainer" unique_id=904232615]
 custom_minimum_size = Vector2(230, 120)
@@ -298,8 +342,11 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_q5onr")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jhx03")
 theme_override_styles/hover = SubResource("StyleBoxFlat_o8fc1")
-text = "Airliner"
-icon = ExtResource("8_q5onr")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_lakw3")
+text = "Airliner
+F2500"
+icon = ExtResource("15_7iits")
+expand_icon = true
 
 [node name="Vehicle2" type="Button" parent="CanvasLayer/Shop/PanelContainer/VBoxContainer/GridContainer" unique_id=253542978]
 custom_minimum_size = Vector2(230, 120)
@@ -307,8 +354,11 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_q5onr")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jhx03")
 theme_override_styles/hover = SubResource("StyleBoxFlat_o8fc1")
-text = "Fighter Jet"
-icon = ExtResource("8_q5onr")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_lakw3")
+text = "Fighter Jet
+5000"
+icon = ExtResource("16_7iits")
+expand_icon = true
 
 [node name="Vehicle3" type="Button" parent="CanvasLayer/Shop/PanelContainer/VBoxContainer/GridContainer" unique_id=399559750]
 custom_minimum_size = Vector2(230, 120)
@@ -316,6 +366,7 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_q5onr")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jhx03")
 theme_override_styles/hover = SubResource("StyleBoxFlat_o8fc1")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_lakw3")
 text = "The Rocket!
 F20000"
 icon = ExtResource("9_jhx03")

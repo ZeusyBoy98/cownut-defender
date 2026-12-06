@@ -8,7 +8,6 @@ var direction = Vector2.RIGHT
 var worldWidth = 4096
 
 func _ready() -> void:
-	nut.fuel -= 10
 	await get_tree().create_timer(3).timeout
 	queue_free()
 
@@ -24,4 +23,5 @@ func _on_area_entered(area: Area2D) -> void:
 	var collect = 20 * area.get_parent().scale.x * nut.collectionEfficiency
 	nut.fuel += collect
 	nut.fuelCollected += collect
-	queue_free()
+	if not nut.piercing:
+		queue_free()

@@ -5,6 +5,7 @@ extends CharacterBody2D
 @onready var hurt = $Area2D/CollisionShape2D
 @onready var marker = $Marker2D
 @onready var fuelGauge = $"/root/Root/CanvasLayer/HUD/Fuel"
+@onready var ammoGuage = $"/root/Root/CanvasLayer/HUD/Ammo"
 @onready var speedo = $"/root/Root/CanvasLayer/HUD/Speed"
 @onready var altimetre = $"/root/Root/CanvasLayer/HUD/Altitude"
 @onready var shopTip = $"/root/Root/CanvasLayer/ShopTip"
@@ -20,6 +21,7 @@ extends CharacterBody2D
 
 var lastFacing = 1
 var facing = 1
+var grounded = false
 var gearDown = true
 var braking = false
 var hittable = true
@@ -29,7 +31,11 @@ var shopOpen = false
 var fuelBurn = 1
 var fuel = 200
 var fuelCollected = 0
+var ammo = 10
+
 var collectionEfficiency = 1
+var piercing = false
+var multishot = false
 
 var worldWidth = 4096
 
@@ -50,6 +56,7 @@ func _physics_process(delta: float) -> void:
 			shopOpen = not shopOpen
 			if shopOpen:
 				shop.show()
+				shop.refresh()
 			else:
 				shop.hide()
 	else:
@@ -65,13 +72,31 @@ func _physics_process(delta: float) -> void:
 		velocity = velocity.move_toward(get_gravity(), delta * brake)
 	
 	if Input.is_action_just_pressed("shoot"):
-		if fuel > 10:
-			var donut = bullet.instantiate()
-			
-			donut.global_position = marker.global_position
-			donut.direction = Vector2(facing, 0).rotated(rotation)
-			
-			get_tree().current_scene.add_child.call_deferred(donut)
+		if ammo > 0:
+			ammo -= 1
+			if not multishot:
+				var donut = bullet.instantiate()
+				
+				donut.global_position = marker.global_position
+				donut.direction = Vector2(facing, 0).rotated(rotation)
+				
+				get_tree().current_scene.add_child.call_deferred(donut)
+			else:
+				var donut = bullet.instantiate()
+				var donut2 = bullet.instantiate()
+				var donut3 = bullet.instantiate()
+				
+				donut.global_position = marker.global_position
+				donut2.global_position = marker.global_position
+				donut3.global_position = marker.global_position
+				
+				donut.direction = Vector2(facing, 0).rotated(rotation - deg_to_rad(15))
+				donut2.direction = Vector2(facing, 0).rotated(rotation)
+				donut3.direction = Vector2(facing, 0).rotated(rotation + deg_to_rad(15))
+				
+				get_tree().current_scene.add_child.call_deferred(donut)
+				get_tree().current_scene.add_child.call_deferred(donut2)
+				get_tree().current_scene.add_child.call_deferred(donut3)
 
 	var dir = Input.get_axis("ui_left", "ui_right")
 	var flying = dir != 0.0 and fuel > 0
@@ -92,12 +117,13 @@ func _physics_process(delta: float) -> void:
 		var target = Vector2(facing, 0).rotated(rotation) * flySpeed
 		if !braking:
 			velocity = velocity.move_toward(target, delta * acceleration)
-		fuel -= fuelBurn * delta
+		if not grounded:
+			fuel -= fuelBurn * delta
 	else:
 		velocity += get_gravity() * delta
 		velocity.y = minf(velocity.y, 400)
 		velocity.x = move_toward(velocity.x, 0.0, drag * delta)
-		if is_on_floor():
+		if grounded:
 			velocity.x = move_toward(velocity.x, 0.0, friction * delta)
 	
 	# Boost code INOP
@@ -117,7 +143,14 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
+	grounded = false
+	for collision in get_slide_collision_count():
+		if get_slide_collision(collision).get_normal().dot(Vector2.UP) > 0.7:
+			grounded = true
+			break
+	
 	fuelGauge.text = "Fuel: " + str(roundi(fuel))
+	ammoGuage.text = "Ammo: " + str(ammo)
 	altimetre.text = "Altitude: " + str(max(0, roundi(-global_position.y + 8.18)))
 	speedo.text = "Speed: " + str(roundi(get_real_velocity().length()))
 
