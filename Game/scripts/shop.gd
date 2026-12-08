@@ -12,7 +12,7 @@ var items = {
 	"Bullet3": {"cost": 5000, "single": true},
 	"Vehicle1": {"cost": 2500, "single": true},
 	"Vehicle2": {"cost": 5000, "single": true},
-	"Vehicle3": {"cost": 20000, "single": true},
+	"Vehicle3": {"cost": 25000, "single": true},
 }
 var purchased = {}
 
@@ -38,9 +38,9 @@ func _on_purchase(button):
 			"Bullet1": nut.ammo += 10
 			"Bullet2": nut.piercing = true
 			"Bullet3": nut.multishot = true
-			"Vehicle1": pass
-			"Vehicle2": pass
-			"Vehicle3": pass
+			"Vehicle1": nut.plane = 2
+			"Vehicle2": nut.plane = 3; nut.sprite.sprite_frames = nut.jet
+			"Vehicle3": nut.plane = 4
 		
 		refresh()
 

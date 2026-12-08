@@ -208,6 +208,13 @@ text = "Altitude: "
 label_settings = SubResource("LabelSettings_o8fc1")
 horizontal_alignment = 1
 
+[node name="Level" type="Label" parent="CanvasLayer/HUD" unique_id=215402257]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Rhino Level: "
+label_settings = SubResource("LabelSettings_o8fc1")
+horizontal_alignment = 1
+
 [node name="Shop" type="Panel" parent="CanvasLayer" unique_id=992631273]
 anchors_preset = 8
 anchor_left = 0.5
@@ -368,7 +375,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_jhx03")
 theme_override_styles/hover = SubResource("StyleBoxFlat_o8fc1")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_lakw3")
 text = "The Rocket!
-F20000"
+F25000"
 icon = ExtResource("9_jhx03")
 expand_icon = true
 

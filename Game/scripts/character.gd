@@ -3,13 +3,22 @@ extends CharacterBody2D
 @onready var sprite = $AnimatedSprite2D
 @onready var shape = $CollisionShape2D
 @onready var hurt = $Area2D/CollisionShape2D
+@onready var hurtArea = $Area2D
+
 @onready var marker = $Marker2D
+
 @onready var fuelGauge = $"/root/Root/CanvasLayer/HUD/Fuel"
 @onready var ammoGuage = $"/root/Root/CanvasLayer/HUD/Ammo"
 @onready var speedo = $"/root/Root/CanvasLayer/HUD/Speed"
 @onready var altimetre = $"/root/Root/CanvasLayer/HUD/Altitude"
+@onready var levelMetre = $"../CanvasLayer/HUD/Level"
+
 @onready var shopTip = $"/root/Root/CanvasLayer/ShopTip"
 @onready var shop = $"/root/Root/CanvasLayer/Shop"
+
+@export var airliner: SpriteFrames
+@export var jet: SpriteFrames
+@export var rocket: SpriteFrames
 
 @export var bullet: PackedScene
 @export var flySpeed = 2000
@@ -32,10 +41,13 @@ var fuelBurn = 1
 var fuel = 200
 var fuelCollected = 0
 var ammo = 10
+var rhinoLevel = 1
 
 var collectionEfficiency = 1
 var piercing = false
 var multishot = false
+
+var plane = 1
 
 var worldWidth = 4096
 
@@ -99,7 +111,7 @@ func _physics_process(delta: float) -> void:
 				get_tree().current_scene.add_child.call_deferred(donut3)
 
 	var dir = Input.get_axis("ui_left", "ui_right")
-	var flying = dir != 0.0 and fuel > 0
+	var flying = dir != 0.0 and fuel > 0 and hittable
 	if dir != 0:
 		facing = 1 if dir > 0 else -1
 		sprite.flip_h = (facing == -1)
@@ -114,15 +126,15 @@ func _physics_process(delta: float) -> void:
 	rotation = lerp_angle(rotation, pitchDir * facing, minf(delta * pitchSpeed, 1.0))
 
 	if flying:
-		var target = Vector2(facing, 0).rotated(rotation) * flySpeed
+		var target = Vector2(facing, 0).rotated(rotation) * flySpeed * plane
 		if !braking:
-			velocity = velocity.move_toward(target, delta * acceleration)
+			velocity = velocity.move_toward(target, delta * acceleration * plane)
 		if not grounded:
-			fuel -= fuelBurn * delta
+			fuel -= fuelBurn * (1.0 / plane) * delta
 	else:
 		velocity += get_gravity() * delta
 		velocity.y = minf(velocity.y, 400)
-		velocity.x = move_toward(velocity.x, 0.0, drag * delta)
+		velocity.x = move_toward(velocity.x, 0.0, drag * delta * plane)
 		if grounded:
 			velocity.x = move_toward(velocity.x, 0.0, friction * delta)
 	
@@ -140,6 +152,12 @@ func _physics_process(delta: float) -> void:
 		global_position.x += worldWidth
 	elif global_position.x > worldWidth:
 		global_position.x -= worldWidth
+	
+	if hittable:
+		for body in hurtArea.get_overlapping_bodies():
+			if body.is_in_group("rhinos"):
+				hit(body)
+				break
 
 	move_and_slide()
 	
@@ -153,26 +171,34 @@ func _physics_process(delta: float) -> void:
 	ammoGuage.text = "Ammo: " + str(ammo)
 	altimetre.text = "Altitude: " + str(max(0, roundi(-global_position.y + 8.18)))
 	speedo.text = "Speed: " + str(roundi(get_real_velocity().length()))
-
+	levelMetre.text = "Rhino Level: " + str(rhinoLevel)
 
 func _on_hurt(body: Node2D) -> void:
-	if body.is_in_group("rhinos") && hittable:
-		var away = global_position - body.global_position
-		if away.x > worldWidth / 2:
-			away.x -= worldWidth
-		elif away.x < -worldWidth / 2:
-			away.x += worldWidth
-		velocity = away.normalized() * 1500
-		
-		hittable = false
-		fuel -= 50
-		modulate = Color(1, 0, 0)
-		await get_tree().create_timer(0.5).timeout
-		modulate = Color(1, 1, 1)
-		hittable = true
-	elif body is TileMapLayer:
+	if body is TileMapLayer:
 		shoppable = true
 
+func hit(body: Node2D) -> void:
+	var away = global_position - body.global_position
+	if grounded or away.y > 0.5:
+		away = Vector2(signf(away.x) if away.x != 0 else -facing, -0.3)
+	
+	body.knock(-away.normalized())
+	if away.x > worldWidth / 2.0:
+		away.x -= worldWidth
+	elif away.x < -worldWidth / 2.0:
+		away.x += worldWidth
+	velocity = away.normalized() * (1500 if body.level < 3 else 2500)
+	
+	hittable = false
+	match body.level:
+		1: fuel -= 50
+		2: fuel -= 100
+		3: fuel -= 250
+		4: fuel -= 500
+	modulate = Color(1, 0, 0)
+	await get_tree().create_timer(1).timeout
+	modulate = Color(1, 1, 1)
+	hittable = true
 
 func _on_area_exit(body: Node2D) -> void:
 	if body is TileMapLayer:
