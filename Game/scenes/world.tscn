@@ -135,6 +135,27 @@ bg_color = Color(0, 0, 0, 0.74509805)
 [sub_resource type="LabelSettings" id="LabelSettings_oo54l"]
 font_size = 64
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wtkw1"]
+bg_color = Color(0.19215687, 0, 0.52156866, 0.9372549)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wtkw1"]
+font_size = 64
+font_color = Color(0.6313726, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_uot1c"]
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_uf55f"]
+font_size = 48
+font_color = Color(0.6313726, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kpybi"]
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_ctatt"]
+font_size = 64
+font_color = Color(1, 0, 0, 1)
+
 [node name="Root" type="Node2D" unique_id=1662442376]
 metadata/_edit_horizontal_guides_ = [-1030.0]
 
@@ -225,6 +246,7 @@ label_settings = SubResource("LabelSettings_o8fc1")
 horizontal_alignment = 1
 
 [node name="Shop" type="Panel" parent="CanvasLayer" unique_id=992631273]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -390,7 +412,6 @@ expand_icon = true
 
 [node name="Menu" type="Panel" parent="CanvasLayer" unique_id=1164123489]
 process_mode = 3
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -413,6 +434,180 @@ text = "Paused"
 label_settings = SubResource("LabelSettings_oo54l")
 horizontal_alignment = 1
 
+[node name="Break" type="Control" parent="CanvasLayer/Menu/VBoxContainer" unique_id=528175350]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Menu/VBoxContainer" unique_id=98349725]
+layout_mode = 2
+theme_override_constants/margin_left = 512
+theme_override_constants/margin_right = 512
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Menu/VBoxContainer/MarginContainer" unique_id=2124290349]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Resume" type="Button" parent="CanvasLayer/Menu/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1014396047]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_q5onr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jhx03")
+theme_override_styles/hover = SubResource("StyleBoxFlat_o8fc1")
+text = "Resume"
+
+[node name="Guide" type="Button" parent="CanvasLayer/Menu/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1129822624]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_q5onr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jhx03")
+theme_override_styles/hover = SubResource("StyleBoxFlat_o8fc1")
+text = "Guide"
+
+[node name="Restart" type="Button" parent="CanvasLayer/Menu/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1532177844]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_q5onr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jhx03")
+theme_override_styles/hover = SubResource("StyleBoxFlat_o8fc1")
+text = "Restart"
+
+[node name="Quit" type="Button" parent="CanvasLayer/Menu/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1089861844]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_q5onr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jhx03")
+theme_override_styles/hover = SubResource("StyleBoxFlat_o8fc1")
+text = "Quit"
+
+[node name="Break2" type="Control" parent="CanvasLayer/Menu/VBoxContainer" unique_id=1749476104]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Guide" type="Panel" parent="CanvasLayer/Menu" unique_id=1236557023]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wtkw1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Menu/Guide" unique_id=1677211768]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/Menu/Guide/VBoxContainer" unique_id=1814974240]
+layout_mode = 2
+text = "Welcome to Cownut: Defender!"
+label_settings = SubResource("LabelSettings_wtkw1")
+horizontal_alignment = 1
+
+[node name="Story" type="Label" parent="CanvasLayer/Menu/Guide/VBoxContainer" unique_id=305897698]
+layout_mode = 2
+text = "Following their perilous escape from the Rhino badlands, Cownut has found themself in safer fields. 
+But the mission isn't to just stop and eat nice grass for the rest of time. No. Cownut found a shop, run by the field itself, bought a plane, and taught themself to fly!
+Now Cownut MUST defeat the Rhinos still invading this planet in UFOs, take their fuel, and build a rocket to get off this planet and defeat the Rhinos once and for all!
+How? You might ask. We'll figure that part out when we get there. For now, just kill those damn Rhinos and get off this planet."
+label_settings = SubResource("LabelSettings_uot1c")
+
+[node name="Break3" type="Control" parent="CanvasLayer/Menu/Guide/VBoxContainer" unique_id=1862946053]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ControlTitle" type="Label" parent="CanvasLayer/Menu/Guide/VBoxContainer" unique_id=1826250545]
+layout_mode = 2
+text = "Controls:"
+label_settings = SubResource("LabelSettings_uf55f")
+horizontal_alignment = 1
+
+[node name="Controls" type="Label" parent="CanvasLayer/Menu/Guide/VBoxContainer" unique_id=1479627226]
+layout_mode = 2
+text = "Up, down, left, right - Arrow keys
+Shoot (Uses ammo) - Spacebar
+Boost (Uses slightly more fuel) - Shift
+Interact - E
+Restart game (Only in pause menu) - R"
+label_settings = SubResource("LabelSettings_kpybi")
+horizontal_alignment = 1
+
+[node name="Break" type="Control" parent="CanvasLayer/Menu/Guide/VBoxContainer" unique_id=2062769899]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Continue" type="Button" parent="CanvasLayer/Menu/Guide/VBoxContainer" unique_id=1951564599]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_q5onr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jhx03")
+theme_override_styles/hover = SubResource("StyleBoxFlat_o8fc1")
+text = "Continue"
+
+[node name="Break2" type="Control" parent="CanvasLayer/Menu/Guide/VBoxContainer" unique_id=58269049]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Death" type="Panel" parent="CanvasLayer/Menu" unique_id=1915872557]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wtkw1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Menu/Death" unique_id=1263527375]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/Menu/Death/VBoxContainer" unique_id=310821931]
+layout_mode = 2
+text = "MISSION FAILED"
+label_settings = SubResource("LabelSettings_ctatt")
+horizontal_alignment = 1
+
+[node name="Break" type="Control" parent="CanvasLayer/Menu/Death/VBoxContainer" unique_id=1106221434]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Menu/Death/VBoxContainer" unique_id=1913462528]
+layout_mode = 2
+theme_override_constants/margin_left = 512
+theme_override_constants/margin_right = 512
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Menu/Death/VBoxContainer/MarginContainer" unique_id=2060370133]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Restart" type="Button" parent="CanvasLayer/Menu/Death/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1619865023]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_q5onr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jhx03")
+theme_override_styles/hover = SubResource("StyleBoxFlat_o8fc1")
+text = "Restart"
+
+[node name="Quit" type="Button" parent="CanvasLayer/Menu/Death/VBoxContainer/MarginContainer/VBoxContainer" unique_id=502258442]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_q5onr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jhx03")
+theme_override_styles/hover = SubResource("StyleBoxFlat_o8fc1")
+text = "Quit"
+
+[node name="Break2" type="Control" parent="CanvasLayer/Menu/Death/VBoxContainer" unique_id=1838332527]
+layout_mode = 2
+size_flags_vertical = 3
+
 [node name="CloudSpawner" type="Node2D" parent="." unique_id=437508406]
 script = ExtResource("6_qfnet")
 cloudScene = ExtResource("7_i7141")
@@ -429,5 +624,12 @@ rhinoScene = ExtResource("1_4mrxx")
 wait_time = 3.0
 autostart = true
 
+[connection signal="pressed" from="CanvasLayer/Menu/VBoxContainer/MarginContainer/VBoxContainer/Resume" to="CanvasLayer/Menu" method="_on_resume_pressed"]
+[connection signal="pressed" from="CanvasLayer/Menu/VBoxContainer/MarginContainer/VBoxContainer/Guide" to="CanvasLayer/Menu" method="_on_guide_pressed"]
+[connection signal="pressed" from="CanvasLayer/Menu/VBoxContainer/MarginContainer/VBoxContainer/Restart" to="CanvasLayer/Menu" method="_on_restart_pressed"]
+[connection signal="pressed" from="CanvasLayer/Menu/VBoxContainer/MarginContainer/VBoxContainer/Quit" to="CanvasLayer/Menu" method="_on_quit_pressed"]
+[connection signal="pressed" from="CanvasLayer/Menu/Guide/VBoxContainer/Continue" to="CanvasLayer/Menu" method="_on_continue_pressed"]
+[connection signal="pressed" from="CanvasLayer/Menu/Death/VBoxContainer/MarginContainer/VBoxContainer/Restart" to="CanvasLayer/Menu" method="_on_restart_pressed"]
+[connection signal="pressed" from="CanvasLayer/Menu/Death/VBoxContainer/MarginContainer/VBoxContainer/Quit" to="CanvasLayer/Menu" method="_on_quit_pressed"]
 [connection signal="timeout" from="CloudSpawner/Timer" to="CloudSpawner" method="_timeout"]
 [connection signal="timeout" from="RhinoSpawner/Timer" to="RhinoSpawner" method="_timeout"]

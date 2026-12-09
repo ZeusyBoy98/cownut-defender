@@ -5,7 +5,6 @@ extends CharacterBody2D
 @onready var hurt = $Area2D/CollisionShape2D
 @onready var hurtArea = $Area2D
 @onready var camera = $Camera2D
-
 @onready var marker = $Marker2D
 
 @onready var fuelGauge = $"/root/Root/CanvasLayer/HUD/Fuel"
@@ -16,6 +15,9 @@ extends CharacterBody2D
 
 @onready var shopTip = $"/root/Root/CanvasLayer/ShopTip"
 @onready var shop = $"/root/Root/CanvasLayer/Shop"
+
+@onready var menu = $"../CanvasLayer/Menu"
+@onready var death = $"../CanvasLayer/Menu/Death"
 
 @export var airliner: SpriteFrames
 @export var jet: SpriteFrames
@@ -69,6 +71,11 @@ func gear() -> void:
 	sprite.play(&"gear_down" if gearDown else &"gear_up")
 
 func _physics_process(delta: float) -> void:
+	if fuel < 1:
+		menu.show()
+		death.show()
+		get_tree().paused = false
+	
 	if shoppable:
 		shopTip.show()
 		if Input.is_action_just_pressed("interact"):
