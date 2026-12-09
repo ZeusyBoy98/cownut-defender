@@ -1,0 +1,31 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b00mi0q2op5p3"]
+
+[ext_resource type="Texture2D" uid="uid://tb70pjaiagun" path="res://assets/Aircraft/Airliner/gear-down.png" id="1_vs1y1"]
+[ext_resource type="Texture2D" uid="uid://dh4utncl80gas" path="res://assets/Aircraft/Airliner/gear-up.png" id="2_teps5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0mtuf"]
+atlas = ExtResource("1_vs1y1")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbrci"]
+atlas = ExtResource("2_teps5")
+region = Rect2(0, 0, 64, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0mtuf")
+}],
+"loop": 1,
+"name": &"gear_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbrci")
+}],
+"loop": 1,
+"name": &"gear_up",
+"speed": 5.0
+}]

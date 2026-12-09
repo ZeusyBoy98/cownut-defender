@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://drfa65tpjgwwh"]
 
 [ext_resource type="Script" uid="uid://b0kjlm8ncetob" path="res://scripts/character.gd" id="1_lrhn5"]
+[ext_resource type="SpriteFrames" uid="uid://b00mi0q2op5p3" path="res://assets/Aircraft/Frames/airliner.tres" id="2_dp8ca"]
 [ext_resource type="PackedScene" uid="uid://bnpsf8ix73np" path="res://scenes/bullet.tscn" id="2_my7n2"]
 [ext_resource type="SpriteFrames" uid="uid://4p31hqj15jd5" path="res://assets/Aircraft/Frames/jet.tres" id="3_lrhn5"]
 [ext_resource type="SpriteFrames" uid="uid://c5thwe4mlglbc" path="res://assets/Aircraft/Frames/starter.tres" id="4_my7n2"]
@@ -16,6 +17,7 @@ scale = Vector2(0.5, 0.5)
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_lrhn5")
+airliner = ExtResource("2_dp8ca")
 jet = ExtResource("3_lrhn5")
 bullet = ExtResource("2_my7n2")
 

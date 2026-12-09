@@ -15,11 +15,6 @@ func _physics_process(_delta: float) -> void:
 
 		var rhinoDistance = rhino.global_position - nut.global_position
 
-		if rhinoDistance.x > worldWidth / 2.0:
-			rhinoDistance.x -= worldWidth
-		elif rhinoDistance.x < -worldWidth / 2.0:
-			rhinoDistance.x += worldWidth
-
 		var distance = rhinoDistance.length_squared()
 		if distance < closestDistance:
 			closestDistance = distance

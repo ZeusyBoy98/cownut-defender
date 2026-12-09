@@ -38,9 +38,9 @@ func _on_purchase(button):
 			"Bullet1": nut.ammo += 10
 			"Bullet2": nut.piercing = true
 			"Bullet3": nut.multishot = true
-			"Vehicle1": nut.plane = 2
-			"Vehicle2": nut.plane = 3; nut.sprite.sprite_frames = nut.jet
-			"Vehicle3": nut.plane = 4
+			"Vehicle1": nut.plane = 2; nut.sprite.sprite_frames = nut.airliner; nut.baseZoom = 1.75
+			"Vehicle2": nut.plane = 3; nut.sprite.sprite_frames = nut.jet; nut.baseZoom = 1.5
+			"Vehicle3": nut.plane = 4; nut.sprite.sprite_frames = nut.rocket; nut.baseZoom = 1.25
 		
 		refresh()
 
