@@ -6,7 +6,3 @@
 [node name="Sprite2D" type="Sprite2D" unique_id=922859050]
 texture = ExtResource("1_2kyfr")
 script = ExtResource("2_n1qj5")
-
-[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=1022233923]
-
-[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_screen_exited"]

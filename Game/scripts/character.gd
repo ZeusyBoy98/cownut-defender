@@ -19,6 +19,8 @@ extends CharacterBody2D
 @onready var menu = $"../CanvasLayer/Menu"
 @onready var death = $"../CanvasLayer/Menu/Death"
 
+@onready var win = $"../CanvasLayer/Win"
+
 @export var airliner: SpriteFrames
 @export var jet: SpriteFrames
 @export var rocket: SpriteFrames
@@ -32,7 +34,10 @@ extends CharacterBody2D
 @export var drag = 750
 @export var fireRate = 0.15
 
-var lastFacing = 1
+@export var rocketThrust = 3000
+@export var rocketTurnSpeed = 3
+@export var rocketMaxSpeed = 4000
+
 var facing = 1
 var grounded = false
 var gearDown = true
@@ -60,6 +65,8 @@ var fireCooldown = 0
 
 var worldWidth = 4096
 
+var won = false
+
 func _ready() -> void:
 	gear()
 
@@ -74,7 +81,7 @@ func _physics_process(delta: float) -> void:
 	if fuel < 1:
 		menu.show()
 		death.show()
-		get_tree().paused = false
+		get_tree().paused = true
 	
 	if shoppable:
 		shopTip.show()
@@ -89,7 +96,7 @@ func _physics_process(delta: float) -> void:
 		shopTip.hide()
 		shop.hide()
 	
-	if Input.is_action_just_pressed("gear"):
+	if Input.is_action_just_pressed("gear") and plane != 4:
 		gearDown = not gearDown
 		gear()
 	
@@ -109,7 +116,42 @@ func _physics_process(delta: float) -> void:
 			donut.velocity = Vector2(facing, 0).rotated(rotation + deg_to_rad(angle)) * donut.speed + velocity
 			donut.splits = 10 if plane == 3 else 0
 			get_tree().current_scene.add_child.call_deferred(donut)
+	
+	if plane == 4:
+		rocket_controls(delta)
+	else:
+		plane_controls(delta)
+	
+	if global_position.x < 0:
+		global_position.x += worldWidth
+		reset_physics_interpolation()
+	elif global_position.x > worldWidth:
+		global_position.x -= worldWidth
+		reset_physics_interpolation()
+	
+	if hittable:
+		for body in hurtArea.get_overlapping_bodies():
+			if body.is_in_group("rhinos"):
+				hit(body)
+				break
 
+	move_and_slide()
+	
+	grounded = false
+	for collision in get_slide_collision_count():
+		if get_slide_collision(collision).get_normal().dot(Vector2.UP) > 0.7:
+			grounded = true
+			break
+	
+	fuelGauge.text = "Fuel: " + str(roundi(fuel))
+	ammoGuage.text = "Ammo: " + str(ammo)
+	altimetre.text = "Altitude: " + str(max(0, roundi(-global_position.y + 8.18)))
+	speedo.text = "Speed: " + str(roundi(get_real_velocity().length()))
+	levelMetre.text = "Rhino Level: " + str(rhinoLevel)
+	
+	check_win()
+
+func plane_controls(delta: float):
 	var dir = Input.get_axis("ui_left", "ui_right")
 	var flying = dir != 0.0 and fuel > 0 and hittable
 	if dir != 0:
@@ -141,33 +183,23 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, drag * delta)
 		if grounded:
 			velocity.x = move_toward(velocity.x, 0.0, friction * delta)
-	
-	if global_position.x < 0:
-		global_position.x += worldWidth
-		reset_physics_interpolation()
-	elif global_position.x > worldWidth:
-		global_position.x -= worldWidth
-		reset_physics_interpolation()
-	
-	if hittable:
-		for body in hurtArea.get_overlapping_bodies():
-			if body.is_in_group("rhinos"):
-				hit(body)
-				break
 
-	move_and_slide()
+func rocket_controls(delta):
+	rotation += Input.get_axis("ui_left", "ui_right") * rocketTurnSpeed * delta
 	
-	grounded = false
-	for collision in get_slide_collision_count():
-		if get_slide_collision(collision).get_normal().dot(Vector2.UP) > 0.7:
-			grounded = true
-			break
+	var thrusting = Input.is_action_pressed("ui_up") and fuel > 0 and hittable
+	var boosting = thrusting and Input.is_action_pressed("boost")
+	var boost = boosts[plane] if boosting else 1
 	
-	fuelGauge.text = "Fuel: " + str(roundi(fuel))
-	ammoGuage.text = "Ammo: " + str(ammo)
-	altimetre.text = "Altitude: " + str(max(0, roundi(-global_position.y + 8.18)))
-	speedo.text = "Speed: " + str(roundi(get_real_velocity().length()))
-	levelMetre.text = "Rhino Level: " + str(rhinoLevel)
+	velocity += get_gravity() * delta
+	if thrusting:
+		velocity += Vector2.UP.rotated(rotation) * rocketThrust * boost * delta
+		if not grounded:
+			fuel -= fuelBurn * (1.0 / plane) * delta
+	elif grounded:
+		velocity.x = move_toward(velocity.x, 0, friction * delta)
+	
+	velocity = velocity.limit_length(rocketMaxSpeed * boost)
 
 func _process(delta: float) -> void:
 	var half = get_viewport_rect().size / camera.zoom / 2
@@ -196,7 +228,7 @@ func hit(body: Node2D) -> void:
 	fuel -= damage * armour[plane]
 	
 	modulate = Color(1, 0, 0)
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(1, false).timeout
 	modulate = Color(1, 1, 1)
 	hittable = true
 
@@ -204,3 +236,12 @@ func _on_area_exit(body: Node2D) -> void:
 	if body is TileMapLayer:
 		shoppable = false
 		shopOpen = false
+
+func check_win():
+	if !won:
+		var altitude = -global_position.y + 8.18
+		var topSpeed = rocketMaxSpeed * boosts[4]
+		if altitude >= 100000 and Input.is_action_pressed("boost") and velocity.length() >= topSpeed * 0.95:
+			won = true
+			get_tree().paused = true
+			win.show()

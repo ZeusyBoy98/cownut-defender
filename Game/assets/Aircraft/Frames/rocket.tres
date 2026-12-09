@@ -1,0 +1,25 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bktmh7h3ymc02"]
+
+[ext_resource type="Texture2D" uid="uid://3oiyrfjpfy52" path="res://assets/Aircraft/Rocket/rocket.png" id="1_1nwxm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tlr2s"]
+atlas = ExtResource("1_1nwxm")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pq5uf"]
+atlas = ExtResource("1_1nwxm")
+region = Rect2(64, 0, 64, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tlr2s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pq5uf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]

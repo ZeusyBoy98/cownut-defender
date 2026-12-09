@@ -4,6 +4,7 @@
 [ext_resource type="SpriteFrames" uid="uid://b00mi0q2op5p3" path="res://assets/Aircraft/Frames/airliner.tres" id="2_dp8ca"]
 [ext_resource type="PackedScene" uid="uid://bnpsf8ix73np" path="res://scenes/bullet.tscn" id="2_my7n2"]
 [ext_resource type="SpriteFrames" uid="uid://4p31hqj15jd5" path="res://assets/Aircraft/Frames/jet.tres" id="3_lrhn5"]
+[ext_resource type="SpriteFrames" uid="uid://bktmh7h3ymc02" path="res://assets/Aircraft/Frames/rocket.tres" id="4_0lw5n"]
 [ext_resource type="SpriteFrames" uid="uid://c5thwe4mlglbc" path="res://assets/Aircraft/Frames/starter.tres" id="4_my7n2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wtkw1"]
@@ -19,6 +20,7 @@ motion_mode = 1
 script = ExtResource("1_lrhn5")
 airliner = ExtResource("2_dp8ca")
 jet = ExtResource("3_lrhn5")
+rocket = ExtResource("4_0lw5n")
 bullet = ExtResource("2_my7n2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2026768837]
@@ -29,7 +31,7 @@ shape = SubResource("RectangleShape2D_wtkw1")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2124525086]
 scale = Vector2(3, 3)
 sprite_frames = ExtResource("4_my7n2")
-animation = &"gear_up"
+animation = &"gear_down"
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1513440874]
 position = Vector2(84, 18)

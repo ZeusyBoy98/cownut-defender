@@ -3,7 +3,6 @@ extends Sprite2D
 @onready var nut = get_node("/root/Root/Nut")
 
 var speed = 50
-
 var worldWidth = 4096
 
 func _ready():
@@ -11,12 +10,15 @@ func _ready():
 
 func _process(delta: float) -> void:
 	position.x += speed * delta
-	
+
 	var distancex = global_position.x - nut.global_position.x
 	if distancex > worldWidth / 2:
 		global_position.x -= worldWidth
 	elif distancex < -worldWidth / 2:
 		global_position.x += worldWidth
 
-func _screen_exited() -> void:
-	queue_free()
+	var camera = get_viewport().get_camera_2d()
+	var view = get_viewport_rect().size / camera.zoom
+	var dist = (global_position - camera.get_screen_center_position()).abs()
+	if dist.x > view.x * 1.5 or offset.y > view.y * 1.5:
+		queue_free()

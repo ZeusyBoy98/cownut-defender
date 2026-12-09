@@ -2,12 +2,13 @@ extends Panel
 
 @onready var guide = $Guide
 @onready var death = $Death
+@onready var nut = $"../../Nut"
 
 func _ready() -> void:
 	get_tree().paused = true
 
-func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("ui_cancel"):
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("ui_cancel") and not nut.won and not death.visible:
 		get_tree().paused = not get_tree().paused
 		visible = not visible
 		guide.hide()
@@ -30,6 +31,3 @@ func _on_restart_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
-
-func dead():
-	death.show()

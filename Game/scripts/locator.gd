@@ -2,8 +2,6 @@ extends Sprite2D
 
 @onready var nut = $"../../Nut"
 
-var worldWidth = 4096
-
 func _physics_process(_delta: float) -> void:
 	var closestVector
 	var closestDistance = INF

@@ -35,17 +35,20 @@ func _physics_process(delta: float) -> void:
 		if nut.global_position.y < floorY and playerDistance.length() < (1024 + level * 250):
 			velocity = (targetDistance / delta).limit_length(flySpeed * speeds[level])
 		else:
-			if global_position == chosen:
+			var chosenDistance = chosen - global_position
+			chosenDistance.x = wrapf(chosenDistance.x, -worldWidth / 2.0, worldWidth / 2.0)
+			if chosenDistance.length() < 50:
 				chosen = Vector2(randi_range(0, 4096), randi_range(-1024, -4096))
 			else:
-				var chosenDistance = chosen - global_position
 				velocity = chosenDistance.normalized() * (flySpeed * speeds[level])
 		
 	var distancex = global_position.x - nut.global_position.x
 	if distancex > worldWidth / 2:
 		global_position.x -= worldWidth
+		reset_physics_interpolation()
 	elif distancex < -worldWidth / 2:
 		global_position.x += worldWidth
+		reset_physics_interpolation()
 	
 	move_and_slide()
 

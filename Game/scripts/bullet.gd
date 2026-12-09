@@ -12,17 +12,20 @@ var worldWidth = 4096
 
 func _ready() -> void:
 	if splits > 0:
-		await get_tree().create_timer(0.12).timeout
-		split()
-		return
-	await get_tree().create_timer(3).timeout
-	queue_free()
+		get_tree().create_timer(0.12, false).timeout.connect(split)
+	else:
+		get_tree().create_timer(3, false).timeout.connect(queue_free)
 
 func _physics_process(delta: float) -> void:
 	position += velocity * delta
 	
-	if absf(global_position.x - nut.global_position.x) > worldWidth / 2:
-		queue_free()
+	var distancex = global_position.x - nut.global_position.x
+	if distancex > worldWidth / 2:
+		global_position.x -= worldWidth
+		reset_physics_interpolation()
+	elif distancex < -worldWidth / 2:
+		global_position.x += worldWidth
+		reset_physics_interpolation()
 
 func _on_area_entered(area: Area2D) -> void:
 	if not nut.piercing:
