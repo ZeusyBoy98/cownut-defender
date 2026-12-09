@@ -125,9 +125,9 @@ func _physics_process(delta: float) -> void:
 		var topAcceleration = acceleration * (boosts[plane] if boosting else 1)
 		var target = Vector2(facing, 0).rotated(rotation) * topSpeed
 		if !braking:
-			velocity = velocity.move_toward(target, delta * topAcceleration * (boosts[plane] if boosting else 1))
+			velocity = velocity.move_toward(target, delta * topAcceleration)
 		if not grounded:
-			fuel -= fuelBurn * (1.0 / plane) * delta
+			fuel -= fuelBurn * (1.0 / plane) * delta * (1.5 if boosting else 1)
 	else:
 		velocity += get_gravity() * delta
 		velocity.y = minf(velocity.y, 400)

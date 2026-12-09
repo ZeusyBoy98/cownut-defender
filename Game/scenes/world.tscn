@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://0koc3t3lnfud" path="res://assets/Icons/bullet3.png" id="14_2lf6f"]
 [ext_resource type="Texture2D" uid="uid://bce2k7kikd0jp" path="res://assets/Icons/airliner.png" id="15_7iits"]
 [ext_resource type="Texture2D" uid="uid://far3c375yxi7" path="res://assets/Icons/fighter.png" id="16_7iits"]
+[ext_resource type="Script" uid="uid://cpvg20bj366uh" path="res://scenes/menu.gd" id="19_kpybi"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i7141"]
 texture = ExtResource("4_71j4m")
@@ -127,6 +128,12 @@ expand_margin_left = 8.0
 expand_margin_top = 8.0
 expand_margin_right = 8.0
 expand_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oo54l"]
+bg_color = Color(0, 0, 0, 0.74509805)
+
+[sub_resource type="LabelSettings" id="LabelSettings_oo54l"]
+font_size = 64
 
 [node name="Root" type="Node2D" unique_id=1662442376]
 metadata/_edit_horizontal_guides_ = [-1030.0]
@@ -380,6 +387,31 @@ text = "The Rocket!
 F25000"
 icon = ExtResource("9_jhx03")
 expand_icon = true
+
+[node name="Menu" type="Panel" parent="CanvasLayer" unique_id=1164123489]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_oo54l")
+script = ExtResource("19_kpybi")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Menu" unique_id=2006232909]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Menu/VBoxContainer" unique_id=637407577]
+layout_mode = 2
+text = "Paused"
+label_settings = SubResource("LabelSettings_oo54l")
+horizontal_alignment = 1
 
 [node name="CloudSpawner" type="Node2D" parent="." unique_id=437508406]
 script = ExtResource("6_qfnet")

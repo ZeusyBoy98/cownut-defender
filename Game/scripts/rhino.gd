@@ -15,7 +15,7 @@ var worldWidth = 4096
 var chosen = Vector2(randi_range(0, 4096), randi_range(-1024, -4096))
 
 var level = 1
-var speeds = [1, 1.2, 1.5, 2]
+var speeds = [1, 1, 1.2, 1.5, 2]
 
 func _ready():
 	sprite.play("default")
