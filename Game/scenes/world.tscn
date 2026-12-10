@@ -542,6 +542,7 @@ Shoot (Uses ammo) - Spacebar
 Boost (Uses slightly more fuel) - Shift
 Retract landing gear - G
 Interact - E
+Pause/Unpause game - Escape
 Restart game (Only in pause menu) - R"
 label_settings = SubResource("LabelSettings_kpybi")
 horizontal_alignment = 1
