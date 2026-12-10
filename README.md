@@ -19,3 +19,6 @@ Simply go to the website [here](https://wet-cement-studios.itch.io/cownut-defend
 
 ## Screenshots
 ![Gameplay](Art/game.png)
+
+### AI Use
+AI was utilized in this project as a learning tool, explaining the way to achieve some of the difficult features such as the following camera and the screenwrap. None of the art, game ideas, or major game code is AI generated.
