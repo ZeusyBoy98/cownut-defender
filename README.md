@@ -16,3 +16,6 @@ Restart game (Only in pause menu) - R <br>
 
 ## How to play
 Simply go to the website [here](https://wet-cement-studios.itch.io/cownut-defender) and press "Run game". Read the tutorial, press "Continue", then "Resume" and play the game.
+
+## Screenshots
+![Gameplay](Art/game.png)
