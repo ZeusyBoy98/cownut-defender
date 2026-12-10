@@ -13,7 +13,7 @@ config_version=5
 config/name="Cownut: Defender"
 run/main_scene="uid://bxgo4vy5ktmgj"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://d3k22m7fxxwiw"
 
 [display]
 
@@ -27,6 +27,10 @@ window/stretch/aspect="expand"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+
+[gui]
+
+theme/custom_font="uid://b8n88y4ddndbx"
 
 [input]
 

@@ -135,6 +135,9 @@ bg_color = Color(0, 0, 0, 0.74509805)
 [sub_resource type="LabelSettings" id="LabelSettings_oo54l"]
 font_size = 64
 
+[sub_resource type="LabelSettings" id="LabelSettings_munwf"]
+font_size = 32
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wtkw1"]
 bg_color = Color(0.19215687, 0, 0.52156866, 0.9372549)
 
@@ -485,6 +488,12 @@ text = "Quit"
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="Credits" type="Label" parent="CanvasLayer/Menu/VBoxContainer" unique_id=1833621918]
+layout_mode = 2
+text = "Credits:        Dev - ZeusyBoy        Art - ZeusyBoy        Idea - Kali"
+label_settings = SubResource("LabelSettings_munwf")
+horizontal_alignment = 1
+
 [node name="Guide" type="Panel" parent="CanvasLayer/Menu" unique_id=1236557023]
 layout_mode = 1
 anchors_preset = 15
@@ -531,6 +540,7 @@ layout_mode = 2
 text = "Up, down, left, right - Arrow keys
 Shoot (Uses ammo) - Spacebar
 Boost (Uses slightly more fuel) - Shift
+Retract landing gear - G
 Interact - E
 Restart game (Only in pause menu) - R"
 label_settings = SubResource("LabelSettings_kpybi")
@@ -691,7 +701,7 @@ script = ExtResource("6_qfnet")
 cloudScene = ExtResource("7_i7141")
 
 [node name="Timer" type="Timer" parent="CloudSpawner" unique_id=964868457]
-wait_time = 0.1
+wait_time = 0.5
 autostart = true
 
 [node name="RhinoSpawner" type="Node2D" parent="." unique_id=1261132585]
@@ -699,7 +709,6 @@ script = ExtResource("11_e3hyu")
 rhinoScene = ExtResource("1_4mrxx")
 
 [node name="Timer" type="Timer" parent="RhinoSpawner" unique_id=2058865834]
-wait_time = 3.0
 autostart = true
 
 [connection signal="pressed" from="CanvasLayer/Menu/VBoxContainer/MarginContainer/VBoxContainer/Resume" to="CanvasLayer/Menu" method="_on_resume_pressed"]

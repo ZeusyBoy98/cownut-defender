@@ -20,5 +20,5 @@ func _process(delta: float) -> void:
 	var camera = get_viewport().get_camera_2d()
 	var view = get_viewport_rect().size / camera.zoom
 	var dist = (global_position - camera.get_screen_center_position()).abs()
-	if dist.x > view.x * 1.5 or offset.y > view.y * 1.5:
+	if dist.x > view.x * 1.5 or dist.y > view.y * 1.5:
 		queue_free()

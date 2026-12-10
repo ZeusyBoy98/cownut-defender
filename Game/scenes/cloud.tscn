@@ -4,5 +4,6 @@
 [ext_resource type="Script" uid="uid://bx4q8ci8afgrb" path="res://scripts/cloud.gd" id="2_n1qj5"]
 
 [node name="Sprite2D" type="Sprite2D" unique_id=922859050]
+physics_interpolation_mode = 2
 texture = ExtResource("1_2kyfr")
 script = ExtResource("2_n1qj5")

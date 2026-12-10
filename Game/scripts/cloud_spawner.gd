@@ -33,7 +33,7 @@ func spawn_cloud():
 	
 	var y = randf_range(center.y - view.y * 0.5, center.y + view.y * 0.5)
 	
-	add_child(cloud)
-	
 	var x = center.x - view.x * 0.5 - 100
-	cloud.global_position = Vector2(x, y)
+	cloud.position = Vector2(x, y) - global_position
+	
+	add_child(cloud)
